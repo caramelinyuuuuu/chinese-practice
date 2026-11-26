@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國文字學訓練所｜學測字音字形字義</title>
+<style>
+:root{--ink:#242938;--muted:#697386;--line:#e6e8ee;--bg:#f5f6fa;--blue:#4359a8;--blue2:#eef1ff;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:#202b4c;color:white;padding:25px 18px 28px}header .wrap,main{max-width:900px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;opacity:.75}h1{margin:7px 0;font-size:clamp(25px,5vw,36px)}header p{margin:0;color:#d8def2}
+main{padding:20px 16px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-4px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.toolbar button,.action{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
+.toolbar button.secondary,.action.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.toolbar button.active{background:var(--blue2);color:var(--blue);outline:1px solid #cbd2ff}
+.panel{margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:var(--blue2);color:var(--blue);padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
+#question{font-size:19px;line-height:1.7;margin:15px 0}.options{display:grid;gap:9px}
+.option{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-size:16px;cursor:pointer;color:var(--ink)}
+.option:hover{border-color:#9ba8e8;background:#fafaff}.option:disabled{cursor:default}.option.correct{border-color:#53a77c;background:#effaf4}.option.wrong{border-color:#e28b83;background:#fff3f1}
+.feedback{margin-top:14px;padding:14px;border-radius:12px;line-height:1.65;background:#f4f6fb}.feedback.good{background:#effaf4}.feedback.bad{background:#fff3f1}
+.progress{height:7px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--blue);width:0}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white}
+@media(max-width:520px){.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}#question{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">GSAT CHINESE · CHARACTER MASTERY</div><h1>國文字學訓練所</h1><p>字音・字形・字義｜以學測語境辨析為核心</p></div></header>
+<main>
+<section class="stats">
+ <div class="stat"><strong id="totalDone">0</strong><span>累計作答</span></div>
+ <div class="stat"><strong id="accuracy">—</strong><span>累計正確率</span></div>
+ <div class="stat"><strong id="wrongCount">0</strong><span>錯題收藏</span></div>
+</section>
+<div class="toolbar" id="modes">
+ <button class="active" data-mode="all">綜合練習</button><button class="secondary" data-mode="音">字音</button><button class="secondary" data-mode="形">字形</button><button class="secondary" data-mode="義">字義</button><button class="secondary" data-mode="wrong">錯題複習</button>
+</div>
+<section class="panel" id="quizPanel">
+ <div class="row"><span class="tag" id="category">綜合練習</span><span class="small" id="counter">尚未開始</span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div id="question">選擇練習類型後，按下「開始作答」。每回合 10 題，作答後會立即顯示解析。</div>
+ <div class="options" id="options"></div>
+ <div id="feedback" class="feedback hidden"></div>
+ <div class="row" style="margin-top:15px"><span class="small" id="scoreLine"></span><button class="action" id="nextBtn">開始作答</button></div>
+</section>
+<section class="panel">
+ <div class="row"><div><strong>錯題本</strong><div class="small">答錯的題目會自動收錄在這台裝置的瀏覽器中。</div></div><button class="action secondary" id="clearWrong">清空錯題</button></div>
+ <div id="wrongList" class="small" style="margin-top:12px">目前還沒有錯題，繼續保持！</div>
+</section>
+<footer>本練習為自主整理題庫，適合學測字音字形字義複習；正式考試仍請以課本、辭典及可靠教材核對。</footer>
+</main>
+<script>
+const bank = [
+{c:"音",q:"下列「」中的字，讀音前後相同的是哪一組？",o:["「靡」麗／所向披「靡」","「倔」強／「崛」起","「伺」候／「伺」機而動","「屏」除／「屏」息"],a:1,e:"「倔強」與「崛起」皆讀 ㄐㄩㄝˊ。靡麗讀 ㄇㄧˇ、披靡讀 ㄇㄧˇ；伺候讀 ㄘˋ、伺機讀 ㄙˋ；屏除讀 ㄅㄧㄥˇ、屏息讀 ㄅㄧㄥˇ（此組同音但語義不同）。本題選項設計以讀音核對為重，請留意多音字語境。"},
+{c:"音",q:"「怙惡不悛」的「悛」，正確讀音為何？",o:["ㄐㄩㄣ","ㄑㄩㄢ","ㄐㄩㄢ","ㄑㄩㄣ"],a:1,e:"「悛」讀 ㄑㄩㄢ，意為悔改。「怙惡不悛」指堅持作惡、不肯悔改。"},
+{c:"音",q:"下列詞語中的「解」，何者讀音與其他三者不同？",o:["押「解」","「解」送","「解」數學題","起「解」"],a:2,e:"「解數學題」的「解」讀 ㄐㄧㄝˇ；押解、解送、起解的「解」讀 ㄐㄧㄝˋ。"},
+{c:"音",q:"下列「」中的字，何者讀音正確？",o:["酗酒：ㄒㄩˋ","鱗次櫛比：ㄐㄧㄝˊ","戛然而止：ㄍㄚˊ","瞠目結舌：ㄊㄤˊ"],a:0,e:"酗讀 ㄒㄩˋ；櫛讀 ㄓˋ；戛讀 ㄐㄧㄚˊ；瞠讀 ㄔㄥ。"},
+{c:"音",q:"「人才濟濟」與「同舟共濟」的「濟」，讀音依序為何？",o:["ㄐㄧˇ、ㄐㄧˋ","ㄐㄧˋ、ㄐㄧˇ","皆讀 ㄐㄧˇ","皆讀 ㄐㄧˋ"],a:0,e:"人才濟濟的「濟濟」讀 ㄐㄧˇ ㄐㄧˇ，形容人才眾多；同舟共濟讀 ㄐㄧˋ，意為共同渡過難關。"},
+{c:"形",q:"下列文句，何者沒有錯別字？",o:["他處事圓融，深諳人情世故。","這項政策引起軒然大波，輿論沸沸揚揚。","面對挫折，他仍不屈不撓，毫不氣餒。","以上皆正確"],a:3,e:"三句用字皆正確。「諳」為熟悉；「軒然大波」比喻大的風波；「不屈不撓」形容意志堅強。"},
+{c:"形",q:"下列成語，何者用字完全正確？",o:["迫不急待","再接再勵","名列前矛","一籌莫展"],a:3,e:"正確寫法為「迫不及待」、「再接再厲」、「名列前茅」、「一籌莫展」。"},
+{c:"形",q:"下列詞語，何者字形正確？",o:["按步就班","黃梁一夢","不脛而走","相形見拙"],a:2,e:"正確為「按部就班」、「黃粱一夢」、「不脛而走」、「相形見絀」。"},
+{c:"形",q:"下列文句，何者沒有錯別字？",o:["他總是對細節吹毛求疵。","這段往事令她不堪回首，歷歷在目。","大家群策群力，集思廣義。","他一付若無其事的模樣。"],a:0,e:"「吹毛求疵」正確。其餘應為「不堪回首」與「歷歷在目」語意搭配不當（往事可歷歷在目，但「不堪回首」可並用，原句並非錯字）；「集思廣益」；「一副若無其事的模樣」。"},
+{c:"形",q:"下列成語，何者用字正確？",o:["再所不惜","如火如茶","罄竹難書","談笑風聲"],a:2,e:"「罄竹難書」用字正確。其餘為「在所不惜」、「如火如荼」、「談笑風生」。"},
+{c:"義",q:"「不刊之論」中的「刊」，意義為何？",o:["刊登、發表","刪改、削除","雕刻、刻印","出版、印刷"],a:1,e:"「刊」古義有削除、修改之意。「不刊之論」指不可更改的精當言論，不是不能刊登的文章。"},
+{c:"義",q:"「差強人意」的正確意思是什麼？",o:["非常令人失望","勉強使人滿意","能力與他人相差很多","完全符合期待"],a:1,e:"「差」有稍微、尚且之意。「差強人意」指大體上還能使人滿意，並非令人失望。"},
+{c:"義",q:"「不速之客」中的「速」是什麼意思？",o:["快速","招致、邀請","催促","速度"],a:1,e:"「速」在此作動詞，意為邀請。「不速之客」就是沒有被邀請而自行來訪的客人。"},
+{c:"義",q:"「期期艾艾」主要形容什麼情況？",o:["說話流利、滔滔不絕","說話吞吐、口吃","反覆思考、猶豫不決","情緒激動、語無倫次"],a:1,e:"「期期艾艾」形容口吃或說話不流利。典故分別與周昌、鄧艾有關。"},
+{c:"義",q:"「春風化雨」最適合形容哪一種情境？",o:["自然景色明媚宜人","教育感化深入而適切","朋友相處熱絡愉快","政策推動迅速有效"],a:1,e:"「春風化雨」原指適宜草木生長的風雨，後比喻良好的教育與感化。"},
+{c:"義",q:"「首當其衝」的「衝」指什麼？",o:["衝突、爭執","交通要道或要衝","向前衝刺","情緒激動"],a:1,e:"「首當其衝」指最先受到攻擊或遭遇災難。「衝」指要衝、交通要道。"},
+{c:"義",q:"「不孚眾望」與「不負眾望」的差異，何者正確？",o:["兩者皆指沒有辜負期待","前者未能使大家信服，後者沒有辜負期待","前者辜負期待，後者使大家失望","兩者皆指未達成目標"],a:1,e:"「孚」是使人信服；「不孚眾望」指不能使大家信服。「不負眾望」則是沒有辜負大家的期待。"},
+{c:"義",q:"「危言危行」中的「危」應如何解釋？",o:["危險","高聳","正直","急迫"],a:2,e:"「危」在此指正直。危言危行指言行正直，不說不正當的話、不做不正當的事。"},
+{c:"音",q:"「自怨自艾」的「艾」正確讀音與意思為何？",o:["ㄞˋ，悔恨、改正","ㄧˋ，治理、懲治","ㄞˋ，艾草","ㄧˋ，年老"],a:1,e:"「自怨自艾」讀 ㄗˋ ㄩㄢˋ ㄗˋ ㄧˋ；「艾」有治理、懲治之意，後用以指悔恨自己的過錯並加以改正。"},
+{c:"音",q:"下列成語中的「」字，何者讀音正確？",o:["暴殄天物：ㄊㄧㄢˇ","飲鴆止渴：ㄐㄧㄡ","暴虎馮河：ㄆㄧㄥˊ","怙惡不悛：ㄐㄩㄣ"],a:0,e:"殄讀 ㄊㄧㄢˇ；鴆讀 ㄓㄣˋ；馮河的「馮」讀 ㄆㄧㄥˊ；悛讀 ㄑㄩㄢ。"},
+{c:"形",q:"下列文句，何者用字完全正確？",o:["他對這項提議嗤之以鼻。","她的論點有憑有據，無懈可撃。","眾人屏息以待，氣氛凝重。","這件事終於真相大白，水落石出。"],a:0,e:"「嗤之以鼻」正確；「擊」應為「擊」（注意題目中的異體／誤植字形）；「屏息以待」正確；「真相大白」與「水落石出」語意相近，可並用但略顯重複。"},
+{c:"義",q:"「相濡以沫」最能表達下列何種關係？",o:["彼此競爭、互不相讓","困境中互相扶持、濟助","表面親近、實則疏離","因利益而短暫合作"],a:1,e:"「相濡以沫」比喻人在困境中以微薄力量互相救助、扶持。"},
+{c:"義",q:"「望其項背」通常用來表達什麼？",o:["完全無法追上對方","有能力趕上或比肩","只能看到對方背影","對對方心生敬畏"],a:1,e:"「望其項背」比喻趕得上或比得上。常見誤用是把它當成「望塵莫及」的同義詞。"},
+{c:"音",q:"「載歌載舞」與「千載難逢」的「載」，讀音依序為何？",o:["ㄗㄞˋ、ㄗㄞˇ","ㄗㄞˇ、ㄗㄞˋ","皆讀 ㄗㄞˋ","皆讀 ㄗㄞˇ"],a:0,e:"載歌載舞讀 ㄗㄞˋ，意為又、且；千載難逢讀 ㄗㄞˇ，意為年。"},
+{c:"形",q:"下列詞語，何者字形正確？",o:["穿流不息","川流不息","流連忘反","留連忘返"],a:1,e:"「川流不息」比喻人車往來不斷；「流連忘返」指留戀某處而不願離去。"},
+{c:"義",q:"「甚囂塵上」原本主要形容什麼？",o:["塵土飛揚、環境髒亂","喧嘩紛亂，後比喻某種言論或氣焰盛行","事情逐漸明朗","聲勢浩大、廣受支持"],a:1,e:"原指軍中喧嘩忙亂，後比喻某種議論、傳聞或氣焰十分囂張。"},
+{c:"音",q:"下列「」中的字，何者讀音正確？",o:["踽踽獨行：ㄩˇ","面面相覷：ㄑㄩˋ","暴戾恣睢：ㄐㄩ","如法炮製：ㄆㄠˊ"],a:1,e:"覷讀 ㄑㄩˋ。踽讀 ㄐㄩˇ；恣睢讀 ㄗˋ ㄙㄨㄟ；炮製讀 ㄆㄠˊ ㄓˋ。"},
+{c:"義",q:"「目無全牛」的意思最接近下列何者？",o:["做事粗心，只見局部","技藝純熟，做事得心應手","觀察不周，忽略整體","勇於挑戰，不畏艱難"],a:1,e:"出自《莊子》，形容技藝純熟，對事物的結構或規律已充分掌握。"},
+{c:"形",q:"下列成語，何者用字正確？",o:["醍醐灌頂","提壺灌頂","醍醐貫頂","提醐灌頂"],a:0,e:"正確寫法為「醍醐灌頂」，比喻灌輸智慧，使人受到啟發。"},
+{c:"義",q:"「因人成事」帶有何種語意？",o:["完全靠自己的力量成功","依靠他人的力量完成事情","因時制宜而獲得成功","事情因緣際會而自然完成"],a:1,e:"「因」是依靠。「因人成事」指依賴他人的力量辦成事情，常帶有不完全憑自身能力的意味。"}
+];
+let mode="all",round=[],idx=0,correct=0,answered=false;
+let stats=JSON.parse(localStorage.getItem("charStats")||'{"done":0,"correct":0,"wrong":[]}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("charStats",JSON.stringify(stats));renderStats();renderWrong()}
+function renderStats(){$("totalDone").textContent=stats.done;$("accuracy").textContent=stats.done?Math.round(stats.correct/stats.done*100)+"%":"—";$("wrongCount").textContent=stats.wrong.length}
+function renderWrong(){$("wrongList").innerHTML=stats.wrong.length?stats.wrong.map((id,i)=>{let q=bank[id];return `<div style="padding:9px 0;border-top:1px solid var(--line)"><b>${i+1}. [${q.c}]</b> ${q.q}<div class="small">正解：${q.o[q.a]}</div></div>`}).join(""):"目前還沒有錯題，繼續保持！"}
+function start(){let pool=mode==="wrong"?stats.wrong.map(id=>({q:bank[id],id})):bank.map((q,id)=>({q,id})).filter(x=>mode==="all"||x.q.c===mode);
+ if(!pool.length){$("question").textContent="目前沒有這類錯題！";$("options").innerHTML="";return}
+ pool.sort(()=>Math.random()-.5);round=pool.slice(0,Math.min(10,pool.length));idx=0;correct=0;show()}
+function show(){answered=false;$("feedback").classList.add("hidden");$("scoreLine").textContent="本回合答對 "+correct+" 題";$("counter").textContent=`第 ${idx+1} / ${round.length} 題`;$("bar").style.width=(idx/round.length*100)+"%";
+ let q=round[idx].q;$("category").textContent=({音:"字音辨析",形:"字形辨析",義:"字義辨析"}[q.c]||"綜合練習");$("question").textContent=q.q;
+ $("options").innerHTML=q.o.map((v,i)=>`<button class="option" data-i="${i}">${"ABCD"[i]}. ${v}</button>`).join("");
+ [...$("options").children].forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+ $("nextBtn").textContent="確認答案";$("nextBtn").onclick=()=>{if(!answered){$("feedback").textContent="請先選擇一個答案。";$("feedback").classList.remove("hidden")}else next()};
+}
+function choose(n){if(answered)return;answered=true;let item=round[idx],q=item.q,ok=n===q.a;if(ok)correct++;stats.done++;if(ok)stats.correct++;else if(!stats.wrong.includes(item.id))stats.wrong.push(item.id);save();
+ [...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong")});
+ $("feedback").className="feedback "+(ok?"good":"bad");$("feedback").innerHTML=`<b>${ok?"答對了！":"再記一次，這題答錯了。"}</b><br>正確答案：${"ABCD"[q.a]}. ${q.o[q.a]}<br>${q.e}`;
+ $("scoreLine").textContent="本回合答對 "+correct+" 題";$("nextBtn").textContent=idx===round.length-1?"查看成績":"下一題";
+}
+function next(){idx++;if(idx>=round.length){$("bar").style.width="100%";$("counter").textContent="本回合完成";$("question").textContent=`本回合答對 ${correct} / ${round.length} 題（${Math.round(correct/round.length*100)}%）`; $("options").innerHTML="";$("feedback").className="feedback good";$("feedback").textContent="完成一回合！錯題已自動收錄，可以切換「錯題複習」再挑戰。";$("nextBtn").textContent="再練一回合";$("nextBtn").onclick=start}else show()}
+$("modes").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$("modes").querySelectorAll("button").forEach(x=>{x.classList.toggle("active",x===b);x.classList.toggle("secondary",x!==b)});$("question").textContent="已切換練習類型，按下「開始作答」開始新回合。";$("options").innerHTML="";$("feedback").classList.add("hidden");$("counter").textContent="尚未開始";$("bar").style.width="0%";$("nextBtn").textContent="開始作答";$("nextBtn").onclick=start});
+$("clearWrong").onclick=()=>{if(confirm("確定清空錯題本？")){stats.wrong=[];save()}};
+renderStats();renderWrong();$("nextBtn").onclick=start;
+</script>
+</body></html>
